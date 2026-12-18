@@ -1,5 +1,7 @@
 # ggsurvfit (development version)
 
+* Documented how to rename or hide the "Overall" row label in a single-group risk table grouped by statistic, via `ggplot2::scale_y_discrete()` passed through the `theme` argument of `add_risktable()`. (#281)
+
 # ggsurvfit 1.2.1
 
 * Fixed `add_pvalue()` reporting the Gray-test p-value for the wrong competing event when the outcome ordering from `tidycmprsk::tidy()` and `tidycmprsk::glance()` differed. The p-value is now matched to the plotted outcome by name. (#277)

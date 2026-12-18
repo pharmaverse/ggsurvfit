@@ -103,6 +103,15 @@ default e.g., for weighted patients at risk.
 }\if{html}{\out{</div>}}
 }
 
+\section{Renaming the "Overall" Label}{
+When the risk table is grouped by statistic (\code{risktable_group = "risktable_stats"})
+for a single group of patients, the row label is \code{"Overall"}. Rename or hide
+this label by passing a \code{ggplot2::scale_y_discrete()} call through the
+\code{theme} argument, for example
+\code{theme = list(theme_risktable_default(), ggplot2::scale_y_discrete(labels = c("Overall" = "")))}
+to hide it, or \code{c("Overall" = "All patients")} to rename it.
+}
+
 \section{Competing Risks}{
 
 
@@ -138,6 +147,19 @@ p +
   add_risktable(
     risktable_stats = c("n.risk", "cum.event"),
     combine_groups = TRUE
+  )
+
+# rename (or hide, with "") the "Overall" row label of a single-group
+# risk table grouped by statistic
+survfit2(Surv(time, status) ~ 1, data = df_lung) %>%
+  ggsurvfit() +
+  scale_ggsurvfit() +
+  add_risktable(
+    risktable_group = "risktable_stats",
+    theme = list(
+      theme_risktable_default(),
+      ggplot2::scale_y_discrete(labels = c("Overall" = "All patients"))
+    )
   )
 }
 \seealso{

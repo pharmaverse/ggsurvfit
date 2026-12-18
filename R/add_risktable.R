@@ -69,6 +69,14 @@
 #' )
 #' ```
 #'
+#' @section Renaming the "Overall" Label:
+#' When the risk table is grouped by statistic (`risktable_group = "risktable_stats"`)
+#' for a single group of patients, the row label is `"Overall"`. Rename or hide
+#' this label by passing a `ggplot2::scale_y_discrete()` call through the
+#' `theme` argument, for example
+#' `theme = list(theme_risktable_default(), ggplot2::scale_y_discrete(labels = c("Overall" = "")))`
+#' to hide it, or `c("Overall" = "All patients")` to rename it.
+#'
 #' @section Competing Risks:
 #'
 #' The `ggcuminc()` can plot multiple competing events.
@@ -104,6 +112,19 @@
 #'   add_risktable(
 #'     risktable_stats = c("n.risk", "cum.event"),
 #'     combine_groups = TRUE
+#'   )
+#'
+#' # rename (or hide, with "") the "Overall" row label of a single-group
+#' # risk table grouped by statistic
+#' survfit2(Surv(time, status) ~ 1, data = df_lung) %>%
+#'   ggsurvfit() +
+#'   scale_ggsurvfit() +
+#'   add_risktable(
+#'     risktable_group = "risktable_stats",
+#'     theme = list(
+#'       theme_risktable_default(),
+#'       ggplot2::scale_y_discrete(labels = c("Overall" = "All patients"))
+#'     )
 #'   )
 #' @inherit ggsurvfit seealso
 add_risktable <- function(times = NULL,
